@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<!-- saved from url=(0045)file:///C:/Users/eeeoy/Downloads/index_2.html -->
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>릴스 콘텐츠 등록 — CLTV.eyo</title>
+<link href="./notionconnect_files/css2" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #faf9f7; --surface: #fff; --border: #e8e4de;
+    --border-focus: #c9b99a; --text: #1a1714; --text-muted: #8a8178;
+    --accent: #b5956a; --accent-light: #f5ede0; --accent-dark: #8a6d48;
+    --danger: #c0392b; --success: #27ae60;
+    --radius: 10px; --radius-sm: 6px;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--bg); color: var(--text);
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; padding: 2rem 1rem 4rem;
+  }
+  header { width: 100%; max-width: 580px; margin-bottom: 1.75rem; text-align: center; }
+  .logo { font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem; }
+  header h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+  header p  { font-size: 13px; color: var(--text-muted); margin-top: 0.35rem; font-weight: 300; }
+
+  /* Token */
+  .token-bar {
+    width: 100%; max-width: 580px;
+    background: var(--accent-light); border: 1px solid var(--border-focus);
+    border-radius: var(--radius); padding: 0.9rem 1.25rem;
+    display: flex; gap: 10px; align-items: flex-start; margin-bottom: 1.5rem;
+  }
+  .token-bar.ok { background: #eaf7ef; border-color: #a8d5b5; }
+  .token-icon { font-size: 17px; flex-shrink: 0; margin-top: 1px; }
+  .token-body { flex: 1; }
+  .token-body label { display: block; font-size: 12px; font-weight: 500; color: var(--accent-dark); margin-bottom: 5px; }
+  .token-bar.ok .token-body label { color: #1e6e40; }
+  .token-row { display: flex; gap: 7px; }
+  .token-row input {
+    flex: 1; font-size: 13px; padding: 7px 10px;
+    border: 1px solid var(--border-focus); border-radius: var(--radius-sm);
+    background: white; color: var(--text); font-family: inherit;
+  }
+  .token-row input:focus { outline: none; border-color: var(--accent); }
+  .token-row button {
+    padding: 7px 14px; font-size: 12px; font-weight: 500;
+    border-radius: var(--radius-sm); border: none;
+    background: var(--accent); color: white; cursor: pointer; font-family: inherit;
+  }
+  .token-row button:hover { background: var(--accent-dark); }
+  .token-status { font-size: 12px; margin-top: 4px; color: var(--text-muted); }
+  .token-bar.ok .token-status { color: #1e6e40; }
+
+  /* Card */
+  .card { width: 100%; max-width: 580px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .card-head { padding: 1.2rem 1.5rem; border-bottom: 1px solid var(--border); }
+  .card-head h2 { font-size: 15px; font-weight: 700; }
+  .card-head p  { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  /* Form */
+  .form-body { padding: 1.4rem 1.5rem; display: flex; flex-direction: column; gap: 1.3rem; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+  .field { display: flex; flex-direction: column; gap: 7px; }
+  .label {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--text-muted);
+    display: flex; align-items: center; gap: 3px;
+  }
+  .req { color: var(--accent); }
+  .opt { font-size: 11px; font-weight: 300; color: #c0b8b0; letter-spacing: 0; text-transform: none; }
+
+  input[type="text"], input[type="date"], input[type="url"], textarea, select {
+    font-size: 14px; padding: 9px 11px;
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    background: var(--bg); color: var(--text); font-family: inherit;
+    transition: border-color 0.15s; width: 100%;
+  }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); background: white; }
+  textarea { resize: vertical; line-height: 1.6; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    padding: 5px 12px; border-radius: 20px; border: 1px solid var(--border);
+    font-size: 12px; cursor: pointer; background: var(--bg); color: var(--text);
+    font-family: inherit; transition: all 0.15s; user-select: none; line-height: 1.4;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent-dark); }
+  .chip.on { background: #1a1714; color: #faf9f7; border-color: #1a1714; }
+
+  .divider { height: 1px; background: var(--border); }
+
+  .card-foot {
+    padding: 1.1rem 1.5rem; border-top: 1px solid var(--border);
+    background: var(--bg); display: flex; justify-content: flex-end; align-items: center; gap: 10px;
+  }
+  .err-msg { font-size: 12px; color: var(--danger); flex: 1; }
+
+  .btn-submit {
+    padding: 10px 26px; border-radius: var(--radius-sm);
+    font-size: 14px; font-weight: 500; border: none;
+    background: #1a1714; color: white; cursor: pointer; font-family: inherit;
+    transition: background 0.15s;
+  }
+  .btn-submit:hover { background: #3a3530; }
+  .btn-submit:disabled { background: var(--border); color: var(--text-muted); cursor: not-allowed; }
+
+  /* Success */
+  .success {
+    display: none; flex-direction: column; align-items: center;
+    gap: 1rem; padding: 3rem 1.5rem; text-align: center;
+  }
+  .success.show { display: flex; }
+  .s-icon { width: 52px; height: 52px; background: #eaf7ef; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+  .success h2 { font-size: 17px; font-weight: 700; }
+  .success p  { font-size: 13px; color: var(--text-muted); line-height: 1.65; white-space: pre-wrap; }
+  .notion-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 18px; background: #1a1714; color: white;
+    border-radius: var(--radius-sm); font-size: 13px; font-weight: 500;
+    text-decoration: none; margin-top: 0.25rem;
+  }
+  .notion-btn:hover { background: #3a3530; }
+  .again-btn {
+    font-size: 13px; color: var(--accent); cursor: pointer;
+    background: none; border: none; font-family: inherit;
+    font-weight: 500; text-decoration: underline;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 2rem; left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #1a1714; color: white;
+    padding: 11px 20px; border-radius: var(--radius);
+    font-size: 13px; font-weight: 500; opacity: 0;
+    transition: all 0.3s; white-space: nowrap; z-index: 999;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast.err { background: var(--danger); }
+  .toast.ok  { background: var(--success); }
+
+  /* Loader */
+  .loader {
+    display: none; position: fixed; inset: 0;
+    background: rgba(250,249,247,0.85); z-index: 100;
+    flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  }
+  .loader.show { display: flex; }
+  .spin {
+    width: 30px; height: 30px;
+    border: 2px solid var(--border); border-top-color: var(--accent);
+    border-radius: 50%; animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spin-txt { font-size: 13px; color: var(--text-muted); }
+
+  @media (max-width: 520px) {
+    .row-2, .row-3 { grid-template-columns: 1fr; }
+    .form-body { padding: 1.1rem 1.1rem; }
+    .card-foot { padding: 1rem 1.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="logo">CLTV.eyo</p>
+  <h1>콘텐츠 등록</h1>
+  <p>Notion Planning DB에 바로 등록해요</p>
+</header>
+
+<!-- Token -->
+<div class="token-bar" id="tokenBar">
+  <span class="token-icon">🔑</span>
+  <div class="token-body">
+    <label>Notion API 토큰</label>
+    <div class="token-row">
+      <input type="password" id="tokenInput" placeholder="ntn_xxxxxxxxxxxx...">
+      <button onclick="saveToken()">연결</button>
+    </div>
+    <p class="token-status" id="tokenStatus">토큰을 입력하고 연결해주세요</p>
+  </div>
+</div>
+
+<!-- Card -->
+<div class="card">
+  <div id="formWrap">
+    <div class="card-head">
+      <h2>새 콘텐츠</h2>
+      <p>✱ 표시 항목은 필수예요</p>
+    </div>
+
+    <div class="form-body">
+
+      <!-- 콘텐츠 이름 -->
+      <div class="field">
+        <div class="label">콘텐츠 이름 <span class="req">✱</span></div>
+        <input type="text" id="f-name" placeholder="예: 신혼집 인테리어 무드 10선">
+      </div>
+
+      <!-- 유형 + 게시일 + 제작일 -->
+      <div class="row-3">
+        <div class="field">
+          <div class="label">콘텐츠 유형 <span class="req">✱</span></div>
+          <select id="f-type">
+            <option value="">선택</option>
+            <option>스토리/숏폼 동영상</option>
+            <option>롱폼 동영상</option>
+            <option>소셜 게시물</option>
+            <option>블로그</option>
+            <option>팟캐스트(동영상)</option>
+            <option>팟캐스트(오디오)</option>
+            <option>라이브 스트림</option>
+          </select>
+        </div>
+        <div class="field">
+          <div class="label">게시일 <span class="req">✱</span></div>
+          <input type="date" id="f-date">
+        </div>
+        <div class="field">
+          <div class="label">제작일 <span class="opt">(선택)</span></div>
+          <input type="date" id="f-makedate">
+        </div>
+      </div>
+
+      <!-- 계정 -->
+      <div class="field">
+        <div class="label">계정 <span class="req">✱</span></div>
+        <div class="chips" id="chips-accounts">
+          <div class="chip" onclick="toggle(&#39;accounts&#39;,this)">@eyoday</div>
+          <div class="chip" onclick="toggle(&#39;accounts&#39;,this)">@ traveler.eyo</div>
+          <div class="chip" onclick="toggle(&#39;accounts&#39;,this)">@nomad.eyo</div>
+          <div class="chip" onclick="toggle(&#39;accounts&#39;,this)">@artlooting</div>
+          <div class="chip" onclick="toggle(&#39;accounts&#39;,this)">@someairby</div>
+          <div class="chip" onclick="toggle(&#39;accounts&#39;,this)">@eyohaus</div>
+        </div>
+      </div>
+
+      <!-- 플랫폼 -->
+      <div class="field">
+        <div class="label">플랫폼 <span class="req">✱</span></div>
+        <div class="chips" id="chips-platforms">
+          <div class="chip" onclick="toggle(&#39;platforms&#39;,this)">Instagram</div>
+          <div class="chip" onclick="toggle(&#39;platforms&#39;,this)">TikTok</div>
+          <div class="chip" onclick="toggle(&#39;platforms&#39;,this)">YouTube</div>
+          <div class="chip" onclick="toggle(&#39;platforms&#39;,this)">X</div>
+          <div class="chip" onclick="toggle(&#39;platforms&#39;,this)">LinkedIn</div>
+          <div class="chip" onclick="toggle(&#39;platforms&#39;,this)">네이버 클립</div>
+          <div class="chip" onclick="toggle(&#39;platforms&#39;,this)">블로그</div>
+          <div class="chip" onclick="toggle(&#39;platforms&#39;,this)">이메일</div>
+        </div>
+      </div>
+
+      <!-- 상태 -->
+      <div class="field">
+        <div class="label">현재 상태 <span class="req">✱</span></div>
+        <div class="chips" id="chips-status">
+          <div class="chip" onclick="single(&#39;status&#39;,this)">아이디어</div>
+          <div class="chip" onclick="single(&#39;status&#39;,this)">초안</div>
+          <div class="chip" onclick="single(&#39;status&#39;,this)">편집</div>
+          <div class="chip" onclick="single(&#39;status&#39;,this)">검토</div>
+          <div class="chip" onclick="single(&#39;status&#39;,this)">예약</div>
+          <div class="chip" onclick="single(&#39;status&#39;,this)">게시</div>
+          <div class="chip" onclick="single(&#39;status&#39;,this)">홀드</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- 스크립트 -->
+      <div class="field">
+        <div class="label">스크립트 <span class="opt">(선택)</span></div>
+        <textarea id="f-script" rows="5" placeholder="릴스 대본을 입력해주세요..."></textarea>
+      </div>
+
+      <!-- 해시태그 + URL 게시 -->
+      <div class="row-2">
+        <div class="field">
+          <div class="label">해시태그 <span class="opt">(선택)</span></div>
+          <input type="text" id="f-hashtags" placeholder="#신혼인테리어 #집꾸미기">
+        </div>
+        <div class="field">
+          <div class="label">URL 게시 <span class="opt">(선택)</span></div>
+          <input type="url" id="f-url" placeholder="https://...">
+        </div>
+      </div>
+
+      <!-- 도달 + 좋아요 + 저장 -->
+      <div class="row-3">
+        <div class="field">
+          <div class="label">도달 <span class="opt">(선택)</span></div>
+          <input type="text" id="f-reach" placeholder="0" inputmode="numeric">
+        </div>
+        <div class="field">
+          <div class="label">좋아요 <span class="opt">(선택)</span></div>
+          <input type="text" id="f-likes" placeholder="0" inputmode="numeric">
+        </div>
+        <div class="field">
+          <div class="label">저장 <span class="opt">(선택)</span></div>
+          <input type="text" id="f-saves" placeholder="0" inputmode="numeric">
+        </div>
+      </div>
+
+    </div>
+
+    <div class="card-foot">
+      <span class="err-msg" id="errMsg"></span>
+      <button class="btn-submit" onclick="submit()">Notion에 등록하기 →</button>
+    </div>
+  </div>
+
+  <!-- Success -->
+  <div class="success" id="successScreen">
+    <div class="s-icon">✓</div>
+    <h2>등록 완료!</h2>
+    <p id="successMsg"></p>
+    <a href="https://app.notion.com/p/2a1df4bd827780bfad86e0c9207b85da" target="_blank" class="notion-btn">Notion에서 확인하기 →</a>
+    <button class="again-btn" onclick="resetForm()">새 콘텐츠 등록하기</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="loader" id="loader">
+  <div class="spin"></div>
+  <p class="spin-txt">Notion에 등록 중...</p>
+</div>
+
+<script>
+const DB_ID = '2a1df4bd-8277-8059-bb5b-000bb654b2fc'; // data source id
+const API   = 'https://api.notion.com/v1';
+
+let sel = { accounts: [], platforms: [], status: '' };
+let token = localStorage.getItem('notion_token') || '';
+
+// ── 토큰 ──
+function saveToken() {
+  const v = document.getElementById('tokenInput').value.trim();
+  if (!v) { toast('토큰을 입력해주세요', 'err'); return; }
+  token = v;
+  localStorage.setItem('notion_token', v);
+  updateTokenUI();
+  toast('연결됐어요!', 'ok');
+}
+
+function updateTokenUI() {
+  if (!token) return;
+  const bar = document.getElementById('tokenBar');
+  bar.classList.add('ok');
+  document.getElementById('tokenInput').value = token.slice(0, 8) + '••••••••••••••••••••';
+  document.getElementById('tokenStatus').textContent = '✓ 연결됨 — Planning DB에 바로 등록할 수 있어요';
+}
+
+// ── 칩 ──
+function toggle(key, el) {
+  el.classList.toggle('on');
+  const val = el.textContent.trim();
+  const idx = sel[key].indexOf(val);
+  if (idx > -1) sel[key].splice(idx, 1); else sel[key].push(val);
+}
+
+function single(key, el) {
+  document.querySelectorAll(`#chips-${key} .chip`).forEach(c => c.classList.remove('on'));
+  el.classList.add('on');
+  sel[key] = el.textContent.trim();
+}
+
+// ── 유효성 ──
+function validate() {
+  const name = document.getElementById('f-name').value.trim();
+  const type = document.getElementById('f-type').value;
+  const date = document.getElementById('f-date').value;
+  const msg  = document.getElementById('errMsg');
+
+  if (!name)               { msg.textContent = '콘텐츠 이름을 입력해주세요'; return false; }
+  if (!type)               { msg.textContent = '콘텐츠 유형을 선택해주세요'; return false; }
+  if (!date)               { msg.textContent = '게시일을 선택해주세요'; return false; }
+  if (!sel.accounts.length){ msg.textContent = '계정을 선택해주세요'; return false; }
+  if (!sel.platforms.length){ msg.textContent = '플랫폼을 선택해주세요'; return false; }
+  if (!sel.status)          { msg.textContent = '현재 상태를 선택해주세요'; return false; }
+  msg.textContent = '';
+  return true;
+}
+
+// ── 제출 ──
+async function submit() {
+  if (!token) { toast('먼저 Notion 토큰을 연결해주세요', 'err'); return; }
+  if (!validate()) return;
+
+  const name     = document.getElementById('f-name').value.trim();
+  const type     = document.getElementById('f-type').value;
+  const date     = document.getElementById('f-date').value;
+  const makedate = document.getElementById('f-makedate').value;
+  const script   = document.getElementById('f-script').value.trim();
+  const hashtags = document.getElementById('f-hashtags').value.trim();
+  const url      = document.getElementById('f-url').value.trim();
+  const reach    = parseFloat(document.getElementById('f-reach').value) || null;
+  const likes    = parseFloat(document.getElementById('f-likes').value) || null;
+  const saves    = parseFloat(document.getElementById('f-saves').value) || null;
+
+  document.getElementById('loader').classList.add('show');
+
+  // 본문 블록 구성
+  const bodyParts = [
+    script   && `## 📝 스크립트\n\n${script}`,
+    hashtags && `## #️⃣ 해시태그\n\n${hashtags}`,
+  ].filter(Boolean).join('\n\n---\n\n');
+
+  // 속성 구성 (최신 DB 스키마 기반)
+  const properties = {
+    '콘텐츠 이름': { title: [{ text: { content: name } }] },
+    '콘텐츠 유형': { select: { name: type } },
+    '계정':        { multi_select: sel.accounts.map(n => ({ name: n })) },
+    '플랫폼':      { multi_select: sel.platforms.map(n => ({ name: n })) },
+    '상태':        { status: { name: sel.status } },
+    'date:게시일:start': date,
+    'date:게시일:is_datetime': 0,
+  };
+
+  if (makedate) {
+    properties['date:제작일:start'] = makedate;
+    properties['date:제작일:is_datetime'] = 0;
+  }
+  if (url)   properties['URL 게시'] = { url };
+  if (reach) properties['도달']   = { number: reach };
+  if (likes) properties['좋아요'] = { number: likes };
+  if (saves) properties['저장']   = { number: saves };
+
+  // Notion API 직접 호출 (status 타입은 별도 처리)
+  const notionProperties = {
+    '콘텐츠 이름': { title: [{ text: { content: name } }] },
+    '콘텐츠 유형': { select: { name: type } },
+    '계정':   { multi_select: sel.accounts.map(n => ({ name: n })) },
+    '플랫폼': { multi_select: sel.platforms.map(n => ({ name: n })) },
+    '상태':   { status: { name: sel.status } },
+    '게시일': { date: { start: date } },
+  };
+
+  if (makedate) notionProperties['제작일'] = { date: { start: makedate } };
+  if (url)   notionProperties['URL 게시'] = { url };
+  if (reach !== null) notionProperties['도달']   = { number: reach };
+  if (likes !== null) notionProperties['좋아요'] = { number: likes };
+  if (saves !== null) notionProperties['저장']   = { number: saves };
+
+  try {
+    const res = await fetch(`${API}/pages`, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json',
+        'Notion-Version': '2022-06-28',
+      },
+      body: JSON.stringify({
+        parent: { database_id: DB_ID },
+        properties: notionProperties,
+        children: bodyParts ? buildBlocks(bodyParts) : [],
+      }),
+    });
+
+    const json = await res.json();
+    document.getElementById('loader').classList.remove('show');
+
+    if (!res.ok) {
+      console.error(json);
+      toast('등록 실패: ' + (json.message || '다시 시도해주세요'), 'err');
+      return;
+    }
+
+    document.getElementById('formWrap').style.display = 'none';
+    document.getElementById('successMsg').textContent =
+      `"${name}"\nNotion Planning DB에 등록됐어요 🎉`;
+    document.getElementById('successScreen').classList.add('show');
+
+  } catch (e) {
+    document.getElementById('loader').classList.remove('show');
+    toast('네트워크 오류가 발생했어요', 'err');
+  }
+}
+
+function buildBlocks(text) {
+  return text.split('\n').map(line => {
+    if (line.startsWith('## '))
+      return { object:'block', type:'heading_2', heading_2:{ rich_text:[{ text:{ content: line.slice(3) } }] } };
+    if (line === '---')
+      return { object:'block', type:'divider', divider:{} };
+    return { object:'block', type:'paragraph', paragraph:{ rich_text: line ? [{ text:{ content: line } }] : [] } };
+  });
+}
+
+function resetForm() {
+  sel = { accounts: [], platforms: [], status: '' };
+  ['f-name','f-script','f-hashtags','f-url','f-reach','f-likes','f-saves'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('f-type').value = '';
+  document.getElementById('f-date').value = '';
+  document.getElementById('f-makedate').value = '';
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+  document.getElementById('errMsg').textContent = '';
+  document.getElementById('successScreen').classList.remove('show');
+  document.getElementById('formWrap').style.display = '';
+}
+
+function toast(msg, type = '') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast ' + type;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+// Init
+if (token) updateTokenUI();
+</script>
+
+
+</body></html>
